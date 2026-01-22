@@ -1,0 +1,10 @@
+<odoo>
+    <menuitem id="menu_question_forms_root" name="Question Forms" sequence="10"/>
+    <menuitem
+        id="menu_question_forms"
+        name="Forms"
+        parent="menu_question_forms_root"
+        action="action_question_forms"
+        sequence="10"
+    />
+</odoo>

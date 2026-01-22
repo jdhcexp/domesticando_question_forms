@@ -1,0 +1,62 @@
+<odoo>
+    <record id="hr_applicant_view_form_questionnaire" model="ir.ui.view">
+        <field name="name">hr.applicant.form.questionnaire</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet/group/group/field[@name='partner_name']" position="before">
+                <field name="photo" widget="image" class="oe_avatar"/>
+            </xpath>
+            <xpath expr="//form/sheet/notebook" position="inside">
+                <page string="Formularios" name="questionnaires">
+                    <field name="questionnaire_response_ids">
+                        <list>
+                            <field name="form_id"/>
+                            <field name="state"/>
+                            <button
+                                name="action_open_questionnaire"
+                                type="object"
+                                string="Answer Resume"
+                                class="btn-primary"
+                            />
+                            <button
+                                name="action_open_portal_link"
+                                type="object"
+                                string="Open Portal Link"
+                                class="btn-secondary"
+                            />
+                        </list>
+                        <form>
+                            <group>
+                                <field name="form_id"/>
+                                <field name="state"/>
+                            </group>
+                            <field name="line_ids">
+                                <list>
+                                    <field name="sequence"/>
+                                    <field name="question_id"/>
+                                    <field name="question_type"/>
+                                    <field name="answer_text"/>
+                                    <field name="answer_file_name" invisible="1"/>
+                                    <field name="answer_file" widget="binary" filename="answer_file_name" invisible="question_type != 'file'"/>
+                                    <field name="option_ids" widget="many2many_tags" domain="[('question_id', '=', question_id)]"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <field name="question_id"/>
+                                        <field name="question_type"/>
+                                    </group>
+                                    <group>
+                                        <field name="answer_text" invisible="question_type != 'open'"/>
+                                        <field name="answer_file" widget="binary" filename="answer_file_name" invisible="question_type != 'file'"/>
+                                        <field name="option_ids" widget="many2many_tags" domain="[('question_id', '=', question_id)]" invisible="question_type != 'multiple'"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,43 @@
+<odoo>
+    <template id="portal_questionnaire_form" name="Portal Questionnaire">
+        <t t-call="website.layout">
+            <div class="container py-5">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <h1 class="mb-4" t-esc="response.form_id.name"/>
+                        <p class="text-muted" t-if="response.job_id">Job: <span t-esc="response.job_id.display_name"/></p>
+                        <form method="post" enctype="multipart/form-data">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <t t-foreach="response.line_ids" t-as="line">
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold" t-esc="line.question_id.name"/>
+                                    <t t-if="line.question_type == 'open'">
+                                        <textarea class="form-control" rows="3" t-att-name="'answer_%s' % line.id"><t t-esc="line.answer_text"/></textarea>
+                                    </t>
+                                    <t t-elif="line.question_type == 'file'">
+                                        <input class="form-control" type="file" t-att-name="'file_%s' % line.id" accept="image/*,application/pdf"/>
+                                        <t t-if="line.answer_file_name">
+                                            <small class="text-muted">Archivo actual: <t t-esc="line.answer_file_name"/></small>
+                                        </t>
+                                    </t>
+                                    <t t-else="">
+                                        <t t-foreach="line.question_id.option_ids" t-as="opt">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" t-att-name="'option_%s' % line.id" t-att-value="opt.id" t-att-checked="opt in line.option_ids"/>
+                                                <label class="form-check-label" t-esc="opt.name"/>
+                                            </div>
+                                        </t>
+                                    </t>
+                                </div>
+                            </t>
+                            <div class="d-flex gap-2">
+                                <button type="submit" name="save" value="1" class="btn btn-secondary">Guardar</button>
+                                <button type="submit" name="submit" value="1" class="btn btn-primary">Enviar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
